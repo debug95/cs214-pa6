@@ -30,11 +30,11 @@ public final class ProcessorChooser {
                 break;
 
             case "-r":
-                handleRecommendations(args);
+                handlePA5Recommendations(args);
                 break;
 
             case "-s":
-                
+                handlePA6Recommendations(args);
                 break;
 
             default:
@@ -42,7 +42,7 @@ public final class ProcessorChooser {
         }
     }
 
-    private static void handleRecommendations(String[] args) {
+    private static void handlePA5Recommendations(String[] args) {
         if (args.length < 4) {
             throw new IllegalArgumentException("Error: must select at least one song for recommendations");
         }
@@ -50,5 +50,9 @@ public final class ProcessorChooser {
         String[] selections = java.util.Arrays.copyOfRange(args, 3, args.length);
 
         PA5Processor.run(args[0], args[1], selections);
+    }
+
+    private static void handlePA6Recommendations(String[] args) {
+        PA6Processor.main(args);
     }
 }
