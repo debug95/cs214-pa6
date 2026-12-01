@@ -85,7 +85,7 @@ public class PA5Processor {
         writeRecommendations(outputFile, recommendations);
     }
 
-    private static void fillPredictedRatings(Map<String, User> rawUsers, Map<String, User> normalizedUsers,
+    public static void fillPredictedRatings(Map<String, User> rawUsers, Map<String, User> normalizedUsers,
             Set<String> allSongs) {
 
         for (User rawUser : rawUsers.values()) {
@@ -108,7 +108,7 @@ public class PA5Processor {
         }
     }
 
-    private static RatingStats buildUserStats(Map<String, User> users) {
+    public static RatingStats buildUserStats(Map<String, User> users) {
 
         Map<String, Double> means = new HashMap<>();
         Map<String, Integer> counts = new HashMap<>();
@@ -121,7 +121,7 @@ public class PA5Processor {
         return new RatingStats(means, counts);
     }
 
-    private static RatingStats buildSongStats(String inputFile) throws IOException {
+    public static RatingStats buildSongStats(String inputFile) throws IOException {
 
         SongDatabase database = new SongDatabase();
 
@@ -144,7 +144,7 @@ public class PA5Processor {
         return new RatingStats(means, counts);
     }
 
-    private static Map<String, User> cloneUsers(Map<String, User> users) {
+    public static Map<String, User> cloneUsers(Map<String, User> users) {
         Map<String, User> copy = new HashMap<>();
 
         for (User user : users.values()) {
@@ -160,7 +160,7 @@ public class PA5Processor {
         return copy;
     }
 
-    private static void fillRemainingRatings(Map<String, User> users, Set<String> allSongs,
+    public static void fillRemainingRatings(Map<String, User> users, Set<String> allSongs,
             RatingStats songStats, RatingStats userStats) {
         for (User user : users.values()) {
             for (String song : allSongs) {

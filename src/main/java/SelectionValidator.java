@@ -1,7 +1,7 @@
 import java.util.HashSet;
 import java.util.Set;
 
-public class SelectionValidator {
+final public class SelectionValidator {
     private SelectionValidator() {
     }
 

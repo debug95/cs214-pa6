@@ -1,5 +1,7 @@
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -37,5 +39,23 @@ public class PA6Processor {
 
         SelectionValidator.validateSelections(selections, allSongs);
         SelectionValidator.validateNoDuplicates(selections);
+
+        RatingStats userStats = PA5Processor.buildUserStats(users);
+        RatingStats songStats = PA5Processor.buildSongStats(inputFile);
+
+        Map<String, User> normalizedUsers = PA5Processor.cloneUsers(users);
+
+        PA3Processor.normalizeAllUsers(normalizedUsers);
+
+        PA3Processor.fillMissingRatings(normalizedUsers, allSongs);
+        PA3Processor.fillMissingRatings(users, allSongs);
+
+        PA5Processor.fillPredictedRatings(users, normalizedUsers, allSongs);
+
+        PA5Processor.fillRemainingRatings(users, allSongs, songStats, userStats);
+
+        Map<String, Song> songs = SongPreparation.prepareSongs(users, allSongs, selections);
+
+        List<String> usersInOrder = new ArrayList<>(users.keySet());
     }
 }
