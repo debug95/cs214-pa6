@@ -53,6 +53,23 @@ public final class ProcessorChooser {
     }
 
     private static void handlePA6Recommendations(String[] args) {
+        if (args.length < 5) {
+            throw new IllegalArgumentException(
+                    "Error: there are less than 5 arguments present, please provide an input file, " +
+                            "output file, -s, a number for K, and at least one song");
+        }
+
+        if (Integer.parseInt(args[3]) < 1) {
+            throw new IllegalArgumentException("Error: K must be greater than or equal to 1");
+        }
+
+        String[] selections = java.util.Arrays.copyOfRange(args, 4, args.length);
+
+        if (selections.length < Integer.parseInt(args[3])) {
+            throw new IllegalArgumentException(
+                    "Error: there are less than K songs present, please provide at least K songs");
+        }
+        
         PA6Processor.main(args);
     }
 }
