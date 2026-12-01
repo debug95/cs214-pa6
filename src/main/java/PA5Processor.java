@@ -44,8 +44,8 @@ public class PA5Processor {
 
         Set<String> allSongs = PA3Processor.collectAllSongs(users);
 
-        validateSelections(selections, allSongs);
-        validateNoDuplicates(selections);
+        SelectionValidator.validateSelections(selections, allSongs);
+        SelectionValidator.validateNoDuplicates(selections);
 
         RatingStats userStats = buildUserStats(users);
         RatingStats songStats = buildSongStats(inputFile);
@@ -83,26 +83,6 @@ public class PA5Processor {
         }
 
         writeRecommendations(outputFile, recommendations);
-    }
-
-    private static void validateSelections(String[] selections, Set<String> allSongs) {
-
-        for (String song : selections) {
-            if (!allSongs.contains(song)) {
-                throw new IllegalArgumentException("selected songs must exist");
-            }
-        }
-    }
-
-    private static void validateNoDuplicates(String[] selections) {
-
-        Set<String> unique = new HashSet<>();
-
-        for (String song : selections) {
-            if (!unique.add(song)) {
-                throw new IllegalArgumentException("duplicate song selections");
-            }
-        }
     }
 
     private static void fillPredictedRatings(Map<String, User> rawUsers, Map<String, User> normalizedUsers,
