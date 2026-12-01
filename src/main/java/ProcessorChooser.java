@@ -69,7 +69,9 @@ public final class ProcessorChooser {
             throw new IllegalArgumentException(
                     "Error: there are less than K songs present, please provide at least K songs");
         }
-        
-        PA6Processor.main(args);
+
+        String[] kUserProvidedSongs = java.util.Arrays.copyOfRange(args, 4, 4 + Integer.parseInt(args[3]));
+
+        PA6Processor.run(args[0], args[1], selections, kUserProvidedSongs);
     }
 }
