@@ -1,5 +1,6 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.FileNotFoundException;
@@ -373,5 +374,12 @@ public class TestCs214Project {
         assertTrue(csv.contains("song3,song4"));
         assertTrue(csv.contains("song6,song1"));
         assertTrue(csv.contains("song6,song2"));
+    }
+
+    @Test 
+    public void selectionValidatorRejectsDuplicates() {
+        assertThrows(IllegalArgumentException.class,() -> 
+        SelectionValidator.validateNoDuplicates(new String[]{
+            "song1", "song1"}));
     }
 }
