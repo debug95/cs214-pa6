@@ -1,5 +1,7 @@
 import java.io.FileNotFoundException;
+import java.io.FileWriter;
 import java.io.IOException;
+import java.io.Writer;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -69,7 +71,14 @@ public class PA6Processor {
             }
         }
 
-        List <String> playlist = buildPlaylist(songs, clusters, selections);
+        List<String> playlist = buildPlaylist(songs, clusters, selections);
+
+        if (playlist.isEmpty()) {
+            throw new IllegalArgumentException("Error: no songs to recommend. " +
+                    "Songs may have been removed. Try with a larger file or fewer selections");
+        }
+
+        writePlaylist(outputFile, playlist);
 
     }
 
@@ -144,5 +153,16 @@ public class PA6Processor {
         }
 
         return playlist;
+    }
+
+    private static void writePlaylist(String outputFile, List<String> playlist) throws IOException {
+        try (Writer writer = new FileWriter(outputFile)) {
+            for (int i = 0; i < playlist.size(); i++) {
+                if (i > 0) {
+                    writer.write("\n");
+                }
+                writer.write(playlist.get(i));
+            }
+        }
     }
 }
