@@ -1,6 +1,7 @@
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -67,5 +68,81 @@ public class PA6Processor {
                 cluster.recomputeCentroid(usersInOrder);
             }
         }
+
+        List <String> playlist = buildPlaylist(songs, clusters, selections);
+
+    }
+
+    private static double calculateDistance(Song first, Song second) {
+        double sum = 0.0;
+        for (String user : first.getRatings().keySet()) {
+            double diff = first.getNormalizedRating(user) - second.getNormalizedRating(user);
+            sum += diff * diff;
+        }
+        return Math.sqrt(sum);
+    }
+
+    private static List<String> buildPlaylist(Map<String, Song> songs, List<Cluster> clusters, String[] selections) {
+        Map<String, Double> candidateScores = new HashMap<>();
+
+        for (String likedSongName : selections) {
+            Song likedSong = songs.get(likedSongName);
+            if (likedSong == null) {
+                continue;
+            }
+
+            Cluster containingCluster = null;
+
+            for (Cluster cluster : clusters) {
+                if (cluster.getSongs().contains(likedSong)) {
+                    containingCluster = cluster;
+                    break;
+                }
+            }
+
+            if (containingCluster == null) {
+                continue;
+            }
+
+            for (Song candidate : containingCluster.getSongs()) {
+                if (candidate.getName().equals(likedSongName)) {
+                    continue;
+                }
+
+                double distance = calculateDistance(likedSong, candidate);
+                if (distance == 0.0) {
+                    continue;
+                }
+
+                double score = 1.0 / distance;
+                Double currentBest = candidateScores.get(candidate.getName());
+                if (currentBest == null || score > currentBest) {
+                    candidateScores.put(candidate.getName(), score);
+                }
+
+            }
+        }
+
+        for (String selection : selections) {
+            candidateScores.remove(selection);
+        }
+
+        List<PlaylistCandidate> candidates = new ArrayList<>();
+
+        for (var entry : candidateScores.entrySet()) {
+            candidates.add(new PlaylistCandidate(entry.getKey(), entry.getValue()));
+        }
+
+        candidates.sort((a, b) -> Double.compare(b.getScore(), a.getScore()));
+
+        List<String> playlist = new ArrayList<>();
+
+        int limit = Math.min(20, candidates.size());
+
+        for (int i = 0; i < limit; i++) {
+            playlist.add(candidates.get(i).getSongName());
+        }
+
+        return playlist;
     }
 }
