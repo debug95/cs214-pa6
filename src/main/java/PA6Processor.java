@@ -57,5 +57,15 @@ public class PA6Processor {
         Map<String, Song> songs = SongPreparation.prepareSongs(users, allSongs, selections);
 
         List<String> usersInOrder = new ArrayList<>(users.keySet());
+
+        List<Cluster> clusters = PA5Processor.initializeClusters(songs, kUserSelections, usersInOrder);
+
+        for (int iteration = 0; iteration < 10; iteration++) {
+            PA5Processor.assignSongsToClusters(songs, clusters);
+
+            for (Cluster cluster : clusters) {
+                cluster.recomputeCentroid(usersInOrder);
+            }
+        }
     }
 }

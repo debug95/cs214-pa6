@@ -182,7 +182,7 @@ public class PA5Processor {
         }
     }
 
-    private static List<Cluster> initializeClusters(Map<String, Song> songs, String[] selections,
+    public static List<Cluster> initializeClusters(Map<String, Song> songs, String[] selections,
             List<String> usersInOrder) {
 
         List<Cluster> clusters = new ArrayList<>();
@@ -212,7 +212,7 @@ public class PA5Processor {
         return centroid;
     }
 
-    private static void assignSongsToClusters(Map<String, Song> songs, List<Cluster> clusters) {
+    public static void assignSongsToClusters(Map<String, Song> songs, List<Cluster> clusters) {
 
         for (Cluster cluster : clusters) {
             cluster.clearSongs();
