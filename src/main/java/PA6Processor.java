@@ -119,11 +119,14 @@ public class PA6Processor {
                 }
 
                 double distance = calculateDistance(likedSong, candidate);
+
+                double score;
                 if (distance == 0.0) {
-                    continue;
+                    score = Double.MAX_VALUE;
+                } else {
+                    score = 1.0 / distance;
                 }
 
-                double score = 1.0 / distance;
                 Double currentBest = candidateScores.get(candidate.getName());
                 if (currentBest == null || score > currentBest) {
                     candidateScores.put(candidate.getName(), score);
