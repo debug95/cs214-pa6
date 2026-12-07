@@ -100,28 +100,13 @@ public class PA6Processor {
                 continue;
             }
 
-            Cluster containingCluster = findCluster(likedSong, clusters);
+            Cluster cluster = findCluster(likedSong, clusters);
 
-            if (containingCluster == null) {
+            if (cluster == null) {
                 continue;
             }
 
-            for (Song candidate : containingCluster.getSongs()) {
-                if (candidate.getName().equals(likedSongName)) {
-                    continue;
-                }
-
-                double distance = calculateDistance(likedSong, candidate);
-
-                double score;
-                if (distance == 0.0) {
-                    score = Double.MAX_VALUE;
-                } else {
-                    score = 1.0 / distance;
-                }
-
-                updateBestScore(candidateScores, candidate, score);
-            }
+            processLikedSong(likedSong, cluster, candidateScores);
         }
 
         for (String selection : selections) {
@@ -129,6 +114,26 @@ public class PA6Processor {
         }
 
         return buildPlaylistResults(candidateScores);
+    }
+
+    private static void processLikedSong(Song likedSong, Cluster cluster, Map<String, Double> candidateScores) {
+        
+        for (Song candidate : cluster.getSongs()) {
+            if (candidate.getName().equals(likedSong.getName())) {
+                continue;
+            }
+
+            double distance = calculateDistance(likedSong, candidate);
+
+            double score;
+            if (distance == 0.0) {
+                score = Double.MAX_VALUE;
+            } else {
+                score = 1.0 / distance;
+            }
+
+            updateBestScore(candidateScores, candidate, score);
+        }
     }
 
     private static List<String> buildPlaylistResults(Map<String, Double> candidateScores) {
