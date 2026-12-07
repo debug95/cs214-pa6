@@ -100,14 +100,7 @@ public class PA6Processor {
                 continue;
             }
 
-            Cluster containingCluster = null;
-
-            for (Cluster cluster : clusters) {
-                if (cluster.getSongs().contains(likedSong)) {
-                    containingCluster = cluster;
-                    break;
-                }
-            }
+            Cluster containingCluster = findCluster(likedSong, clusters);
 
             if (containingCluster == null) {
                 continue;
@@ -127,11 +120,7 @@ public class PA6Processor {
                     score = 1.0 / distance;
                 }
 
-                Double currentBest = candidateScores.get(candidate.getName());
-                if (currentBest == null || score > currentBest) {
-                    candidateScores.put(candidate.getName(), score);
-                }
-
+                updateBestScore(candidateScores, candidate, score);
             }
         }
 
@@ -139,6 +128,10 @@ public class PA6Processor {
             candidateScores.remove(selection);
         }
 
+        return buildPlaylistResults(candidateScores);
+    }
+
+    private static List<String> buildPlaylistResults(Map<String, Double> candidateScores) {
         List<PlaylistCandidate> candidates = new ArrayList<>();
 
         for (var entry : candidateScores.entrySet()) {
@@ -156,6 +149,24 @@ public class PA6Processor {
         }
 
         return playlist;
+    }
+
+    private static Cluster findCluster(Song song, List<Cluster> clusters) {
+
+            for (Cluster cluster : clusters) {
+                if (cluster.getSongs().contains(song)) {
+                    return cluster;
+                }
+            }
+            return null;
+    }
+
+    private static void updateBestScore(Map<String, Double> scores, Song candidate, double score){
+        Double currentBest = scores.get(candidate.getName());
+
+        if (currentBest == null || score>currentBest) {
+            scores.put(candidate.getName(), score);
+        }
     }
 
     private static void writePlaylist(String outputFile, List<String> playlist) throws IOException {
